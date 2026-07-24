@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head><meta charset="UTF-8"><title>게시글 상세</title></head>
+    <body>
+        <h1 th:text="${post.title}"></h1>
+        <p>작성자: <span th:text="${post.author.nickname}"></span></p>
+        <p th:text="${post.content}"></p>
+        <a th:href="@{/posts}">목록으로</a>
+
+        <form th:action="@{/posts/{id}/like(id=${post.id})}" method="post">
+            <button type="submit">좋아요</button>
+            <span th:text="${likeCount}"></span>
+        </form>
+
+        <hr>
+        <h3>댓글</h3>
+        <ul>
+            <li th:each="comment : ${comments}">
+                <span th:text="${comment.author.nickname}"></span>
+                <span th:text="${comment.content}"></span>
+            </li>
+        </ul>
+
+        <form th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+            <input type="text" name="content" placeholder="댓글을 입력하세요">
+            <button type="submit">등록</button>
+        </form>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>JPA vs MyBatis 비교</title>
+</head>
+<body>
+    <h2>JPA 결과</h2>
+    <ul>
+        <li th:each="post : ${jpaResult}">
+            [<span th:text="${post.id}"></span>] <span th:text="${post.title}"></span>
+        </li>
+    </ul>
+
+    <h2>MyBatis 결과</h2>
+    <ul>
+        <li th:each="post : ${mybatisResult}">
+            [<span th:text="${post.id}"></span>] <span th:text="${post.title}"></span>
+        </li>
+    </ul>
+</body>
+</html>

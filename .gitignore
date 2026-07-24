@@ -1,0 +1,10 @@
+musicboard_api/build/
+musicboard_api/.gradle/
+musicboard_api/.idea/
+musicboard_api/*.iml
+
+musicboard_frontend/node_modules/
+musicboard_frontend/dist/
+
+.DS_Store
+*.log
